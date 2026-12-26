@@ -3,6 +3,7 @@ package com.killstreak.audio;
 import com.killstreak.config.KillstreakConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -116,6 +117,6 @@ public class KillstreakSound {
         }
         Optional<SoundEvent> soundOpt = BuiltInRegistries.SOUND_EVENT.getOptional(id);
         SoundEvent event = soundOpt.orElseGet(() -> SoundEvent.createVariableRangeEvent(id));
-        client.execute(() -> client.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, volume)));
+        client.execute(() -> client.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(event), pitch, volume)));
     }
 }
