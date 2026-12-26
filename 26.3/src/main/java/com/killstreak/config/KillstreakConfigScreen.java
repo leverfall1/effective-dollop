@@ -101,7 +101,7 @@ public class KillstreakConfigScreen extends Screen {
         timeoutField = addField(leftX, y + 9, colW, String.valueOf(cfg.resetTimeoutSeconds), 6);
         addRenderableWidget(Button.builder(Component.translatable("killstreak.open_sounds"), btn -> {
             Path soundsDir = KillstreakConfig.getSoundsDir();
-            Util.getPlatform().openFile(soundsDir.toFile());
+            Util.getPlatform().openUri(soundsDir.toUri());
         }).bounds(rightX, y + 9, colW, 18).build());
 
         int bottomY = this.height - 26;
